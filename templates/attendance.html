@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Catat Absensi{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">KEHADIRAN</p><h1>Catat Absensi</h1><p class="muted">Masukkan status kehadiran mahasiswa.</p></div></section>
+<section class="panel"><h2>Form Absensi</h2>
+{% if students %}
+<form method="post" class="form-grid">
+<label>Mahasiswa<select name="student_id" required><option value="">Pilih mahasiswa</option>{% for s in students %}<option value="{{ s.id }}">{{ s.nim }} — {{ s.name }}</option>{% endfor %}</select></label>
+<label>Tanggal<input type="date" name="attendance_date" value="{{ today }}" required></label>
+<label>Status<select name="status" required><option>Hadir</option><option>Izin</option><option>Sakit</option><option>Alpa</option></select></label>
+<label>Keterangan (opsional)<input name="note" placeholder="Tambahkan keterangan"></label>
+<div class="form-action"><button class="btn btn-primary">Simpan Absensi</button></div>
+</form>
+{% else %}<div class="empty">Tambahkan data mahasiswa terlebih dahulu di menu Data Mahasiswa.</div>{% endif %}
+</section>
+<section class="panel"><h2>Riwayat Absensi</h2>
+{% if records %}<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>NIM</th><th>Nama</th><th>Status</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody>
+{% for r in records %}<tr><td>{{ r.attendance_date }}</td><td>{{ r.nim }}</td><td>{{ r.name }}</td><td><span class="status {{ r.status|lower }}">{{ r.status }}</span></td><td>{{ r.note or '-' }}</td><td><form method="post" action="{{ url_for('delete_attendance', record_id=r.id) }}" onsubmit="return confirm('Hapus catatan ini?')"><button class="btn btn-danger btn-small">Hapus</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">Belum ada catatan absensi.</div>{% endif %}
+</section>
+{% endblock %}

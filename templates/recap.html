@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Rekap Absensi{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">LAPORAN KEHADIRAN</p><h1>Rekap Absensi</h1><p class="muted">Lihat seluruh catatan atau saring berdasarkan tanggal.</p></div></section>
+<section class="panel">
+<form method="get" class="filter-form"><label>Filter tanggal<input type="date" name="date" value="{{ selected_date }}"></label><button class="btn btn-primary">Tampilkan</button><a class="btn btn-light" href="{{ url_for('recap') }}">Reset</a></form>
+{% if records %}<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>NIM</th><th>Nama</th><th>Program Studi</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>
+{% for r in records %}<tr><td>{{ r.attendance_date }}</td><td>{{ r.nim }}</td><td>{{ r.name }}</td><td>{{ r.study_program }}</td><td><span class="status {{ r.status|lower }}">{{ r.status }}</span></td><td>{{ r.note or '-' }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">Tidak ada catatan absensi untuk filter tersebut.</div>{% endif %}
+</section>
+{% endblock %}

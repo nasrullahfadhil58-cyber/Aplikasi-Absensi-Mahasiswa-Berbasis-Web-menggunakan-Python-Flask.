@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Data Mahasiswa{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">DATA MASTER</p><h1>Data Mahasiswa</h1><p class="muted">Tambahkan dan kelola daftar mahasiswa.</p></div></section>
+<section class="panel">
+<h2>Tambah Mahasiswa</h2>
+<form method="post" class="form-grid">
+  <label>NIM<input name="nim" placeholder="Contoh: F5212530093" required></label>
+  <label>Nama Mahasiswa<input name="name" placeholder="Nama lengkap" required></label>
+  <label>Program Studi<input name="study_program" placeholder="Sistem Informasi" required></label>
+  <div class="form-action"><button class="btn btn-primary">Tambah Data</button></div>
+</form>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h2>Daftar Mahasiswa</h2><p class="muted">{{ students|length }} mahasiswa terdaftar</p></div></div>
+{% if students %}<div class="table-wrap"><table><thead><tr><th>No.</th><th>NIM</th><th>Nama</th><th>Program Studi</th><th>Aksi</th></tr></thead><tbody>
+{% for s in students %}<tr><td>{{ loop.index }}</td><td>{{ s.nim }}</td><td>{{ s.name }}</td><td>{{ s.study_program }}</td><td><form method="post" action="{{ url_for('delete_student', student_id=s.id) }}" onsubmit="return confirm('Hapus mahasiswa ini?')"><button class="btn btn-danger btn-small">Hapus</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">Belum ada data mahasiswa.</div>{% endif %}
+</section>
+{% endblock %}

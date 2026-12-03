@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">RINGKASAN SISTEM</p><h1>Dashboard</h1><p class="muted">Pantau data mahasiswa dan catatan kehadiran.</p></div><span class="date-chip">{{ today }}</span></section>
+<section class="stats">
+  <article class="stat-card"><span>Total Mahasiswa</span><strong>{{ total_students }}</strong><small>Mahasiswa terdaftar</small></article>
+  <article class="stat-card"><span>Catatan Absensi Hari Ini</span><strong>{{ today_records }}</strong><small>Catatan tersimpan</small></article>
+  <article class="stat-card"><span>Total Hadir Hari Ini</span><strong>{{ present }}</strong><small>Status hadir</small></article>
+</section>
+<section class="panel">
+  <div class="panel-head"><div><h2>Aktivitas Absensi Terbaru</h2><p class="muted">Catatan kehadiran terakhir yang tersimpan.</p></div><a class="btn btn-primary" href="{{ url_for('attendance') }}">+ Catat Absensi</a></div>
+  {% if recent %}<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>NIM</th><th>Nama</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>
+  {% for r in recent %}<tr><td>{{ r.attendance_date }}</td><td>{{ r.nim }}</td><td>{{ r.name }}</td><td><span class="status {{ r.status|lower }}">{{ r.status }}</span></td><td>{{ r.note or '-' }}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty">Belum ada catatan absensi. Tambahkan mahasiswa dan mulai mencatat kehadiran.</div>{% endif %}
+</section>
+{% endblock %}
